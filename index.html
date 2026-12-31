@@ -1,0 +1,106 @@
+body {
+  background: #000;
+  color: #fff;
+  font-family: 'Courier New', Courier, monospace;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+canvas {
+  display: block;
+  width: 100vw;
+  height: 62vh;
+}
+
+.bottom-panel {
+  width: min(92vw, 420px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 0 12px 24px;
+  z-index: 2;
+}
+
+.code-box {
+  width: 100%;
+  background: rgba(18, 18, 24, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d4d4d4;
+  box-shadow: 0 0 25px rgba(255, 60, 100, 0.12);
+  min-height: 112px;
+}
+
+.code-header {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dot.r { background: #ff5f56; }
+.dot.y { background: #ffbd2e; }
+.dot.g { background: #27c93f; }
+
+.kw { color: #c586c0; }
+.fn { color: #dcdcaa; }
+.str { color: #ce9178; }
+.cm { color: #6a9955; }
+
+.final-text {
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+  text-shadow: 0 0 14px rgba(255, 100, 130, 0.65);
+}
+
+.final-text.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.restart-btn {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  z-index: 5;
+  opacity: 0.4;
+  transition: opacity 0.2s;
+}
+.restart-btn:hover { opacity: 1; }
+
+<canvas id="scene"></canvas>
+
+<div id="final-text" class="final-text">
+  З Новим роком ❤️<br />
+  Наступну ялинку будемо прикрашати вже разом
+</div>
