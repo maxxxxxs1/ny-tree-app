@@ -1,106 +1,412 @@
-body {
-  background: #000;
-  color: #fff;
-  font-family: 'Courier New', Courier, monospace;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  position: relative;
-}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новорічна анімація</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-canvas {
-  display: block;
-  width: 100vw;
-  height: 62vh;
-}
+    body {
+      background: #000;
+      color: #fff;
+      font-family: 'Courier New', Courier, monospace;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
 
-.bottom-panel {
-  width: min(92vw, 420px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding: 0 12px 24px;
-  z-index: 2;
-}
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 62vh;
+    }
 
-.code-box {
-  width: 100%;
-  background: rgba(18, 18, 24, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  padding: 12px 14px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: #d4d4d4;
-  box-shadow: 0 0 25px rgba(255, 60, 100, 0.12);
-  min-height: 112px;
-}
+    .bottom-panel {
+      width: min(92vw, 420px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 0 12px 24px;
+      z-index: 2;
+    }
 
-.code-header {
-  font-size: 11px;
-  color: #888;
-  margin-bottom: 6px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
+    .code-box {
+      width: 100%;
+      background: rgba(18, 18, 24, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #d4d4d4;
+      box-shadow: 0 0 25px rgba(255, 60, 100, 0.12);
+      min-height: 112px;
+    }
 
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  display: inline-block;
-}
-.dot.r { background: #ff5f56; }
-.dot.y { background: #ffbd2e; }
-.dot.g { background: #27c93f; }
+    .code-header {
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-.kw { color: #c586c0; }
-.fn { color: #dcdcaa; }
-.str { color: #ce9178; }
-.cm { color: #6a9955; }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot.r { background: #ff5f56; }
+    .dot.y { background: #ffbd2e; }
+    .dot.g { background: #27c93f; }
 
-.final-text {
-  text-align: center;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  font-size: 17px;
-  line-height: 1.45;
-  color: #fff;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 1.5s ease, transform 1.5s ease;
-  text-shadow: 0 0 14px rgba(255, 100, 130, 0.65);
-}
+    .kw { color: #c586c0; }
+    .fn { color: #dcdcaa; }
+    .str { color: #ce9178; }
+    .cm { color: #6a9955; }
 
-.final-text.show {
-  opacity: 1;
-  transform: translateY(0);
-}
+    .final-text {
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 17px;
+      line-height: 1.45;
+      color: #fff;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1.5s ease, transform 1.5s ease;
+      text-shadow: 0 0 14px rgba(255, 100, 130, 0.65);
+    }
 
-.restart-btn {
-  position: fixed;
-  top: 14px;
-  right: 14px;
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 8px;
-  padding: 6px 10px;
-  font-size: 12px;
-  cursor: pointer;
-  z-index: 5;
-  opacity: 0.4;
-  transition: opacity 0.2s;
-}
-.restart-btn:hover { opacity: 1; }
+    .final-text.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-<canvas id="scene"></canvas>
+    .restart-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      z-index: 5;
+      opacity: 0.4;
+      transition: opacity 0.2s;
+    }
+    .restart-btn:hover { opacity: 1; }
+  </style>
+</head>
+<body>
+  <button class="restart-btn" onclick="restartAnimation()">↻ Ще раз</button>
 
-<div id="final-text" class="final-text">
-  З Новим роком ❤️<br />
-  Наступну ялинку будемо прикрашати вже разом
-</div>
+  <canvas id="scene"></canvas>
+
+  <div class="bottom-panel">
+    <div class="code-box">
+      <div class="code-header">
+        <span class="dot r"></span>
+        <span class="dot y"></span>
+        <span class="dot g"></span>
+        <span style="margin-left: 6px;">wish.ts</span>
+      </div>
+      <div id="code-content"></div>
+    </div>
+
+    <div id="final-text" class="final-text">
+      З Новим роком ❤️<br />
+      Наступну ялинку будемо прикрашати вже разом
+    </div>
+  </div>
+
+  <script>
+    if (window.Telegram && window.Telegram.WebApp) {
+      const tg = window.Telegram.WebApp;
+      tg.ready();
+      tg.expand();
+    }
+
+    const canvas = document.getElementById('scene');
+    const ctx = canvas.getContext('2d');
+    const codeContent = document.getElementById('code-content');
+    const finalText = document.getElementById('final-text');
+
+    let W, H, cx, cy;
+    let particles = [];
+    let snow = [];
+    let phase = 'heart';
+    let startTime = 0;
+    let angle = 0;
+    let animId;
+
+    const PARTICLE_COUNT = 520;
+    const SYMBOLS = ['*', '+', '•', '·', '♥', '0', '1'];
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight * 0.62;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx = W / 2;
+      cy = H / 2 + 12;
+    }
+
+    window.addEventListener('resize', () => {
+      resize();
+      initShapes();
+    });
+
+    function getHeartPoint(i, total) {
+      const t = (i / total) * Math.PI * 2;
+      const scale = Math.min(W, H) * 0.021;
+      const r = 0.72 + Math.random() * 0.35;
+      const x = 16 * Math.pow(Math.sin(t), 3) * scale * r;
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * scale * r;
+      return { x, y, z: (Math.random() - 0.5) * 40 };
+    }
+
+    function getTreePoint(i, total) {
+      const treeH = Math.min(H * 0.72, 340);
+      const maxR = Math.min(W * 0.36, 150);
+
+      if (i < 28) {
+        const a = (i / 28) * Math.PI * 2;
+        const rad = i % 2 === 0 ? 18 : 8;
+        return {
+          x: Math.cos(a - Math.PI / 2) * rad,
+          y: -treeH / 2 - 14 + Math.sin(a - Math.PI / 2) * rad,
+          z: 0,
+          isStar: true
+        };
+      }
+
+      if (i < 55) {
+        return {
+          x: (Math.random() - 0.5) * 18,
+          y: treeH / 2 + Math.random() * 24,
+          z: (Math.random() - 0.5) * 18,
+          isTrunk: true
+        };
+      }
+
+      const p = (i - 55) / (total - 55);
+      const y = -treeH / 2 + p * treeH;
+      const radius = p * maxR;
+      const spiral = p * Math.PI * 16 + (Math.random() - 0.5) * 0.35;
+
+      return {
+        x: Math.cos(spiral) * radius,
+        y: y,
+        z: Math.sin(spiral) * radius,
+        isLight: i % 11 === 0
+      };
+    }
+
+    const LIGHT_COLORS = ['#ff4d6d', '#ffd166', '#4cc9f0', '#fff3b0', '#ff9f1c'];
+
+    function initShapes() {
+      particles = [];
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const h = getHeartPoint(i, PARTICLE_COUNT);
+        const t = getTreePoint(i, PARTICLE_COUNT);
+
+        particles.push({
+          x: h.x,
+          y: h.y,
+          z: h.z,
+          hx: h.x,
+          hy: h.y,
+          hz: h.z,
+          tx: t.x,
+          ty: t.y,
+          tz: t.z,
+          isStar: t.isStar || false,
+          isTrunk: t.isTrunk || false,
+          isLight: t.isLight || false,
+          lightColor: LIGHT_COLORS[i % LIGHT_COLORS.length],
+          symbol: SYMBOLS[i % SYMBOLS.length],
+          size: t.isLight ? 3.2 : (t.isStar ? 2.5 : 1.7 + Math.random() * 1.4),
+          twinkleOffset: Math.random() * Math.PI * 2
+        });
+      }
+
+      snow = Array.from({ length: 45 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.8 + 0.6,
+        s: Math.random() * 0.6 + 0.25
+      }));
+    }
+
+    const CODE_LINES = [
+      `<span class="kw">const</span> year = <span class="str">"2027"</span>;`,
+      `<span class="kw">function</span> <span class="fn">celebrate</span>() {`,
+      `  <span class="kw">return</span> <span class="str">"разом з тобою ❤️"</span>;`,
+      `}`,
+      `<span class="cm">// натисни на серце у памʼяті</span>`
+    ];
+
+    let typingTimer;
+    function startTyping() {
+      clearTimeout(typingTimer);
+      codeContent.innerHTML = '';
+      let lineIdx = 0;
+
+      function nextLine() {
+        if (lineIdx < CODE_LINES.length) {
+          codeContent.innerHTML += CODE_LINES[lineIdx] + '<br />';
+          lineIdx++;
+          typingTimer = setTimeout(nextLine, 700);
+        }
+      }
+      nextLine();
+    }
+
+    function drawStar(x, y, glow) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.shadowBlur = 22 + glow * 10;
+      ctx.shadowColor = '#ffd166';
+      ctx.fillStyle = '#fff5b8';
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 === 0 ? 15 : 6;
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animate(now) {
+      if (!startTime) startTime = now;
+      const elapsed = (now - startTime) / 1000;
+
+      ctx.clearRect(0, 0, W, H);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+      snow.forEach(s => {
+        s.y += s.s;
+        if (s.y > H) {
+          s.y = -5;
+          s.x = Math.random() * W;
+        }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      if (elapsed > 3.2 && phase === 'heart') {
+        phase = 'morph';
+      }
+      if (elapsed > 6.0 && phase === 'morph') {
+        phase = 'tree';
+        finalText.classList.add('show');
+      }
+
+      angle += phase === 'heart' ? 0.008 : 0.018;
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      const pulse = phase === 'heart' ? 1 + Math.sin(elapsed * 5.2) * 0.045 : 1;
+
+      particles.forEach((p, idx) => {
+        const targetX = phase === 'heart' ? p.hx * pulse : p.tx;
+        const targetY = phase === 'heart' ? p.hy * pulse : p.ty;
+        const targetZ = phase === 'heart' ? p.hz * pulse : p.tz;
+
+        const lerp = phase === 'heart' ? 0.08 : 0.045;
+        p.x += (targetX - p.x) * lerp;
+        p.y += (targetY - p.y) * lerp;
+        p.z += (targetZ - p.z) * lerp;
+
+        const rx = phase === 'heart' ? p.x : p.x * cos - p.z * sin;
+        const rz = phase === 'heart' ? p.z : p.x * sin + p.z * cos;
+        const perspective = 450 / (450 + rz);
+        const sx = cx + rx * perspective;
+        const sy = cy + p.y * perspective;
+
+        const twinkle = 0.55 + 0.45 * Math.sin(elapsed * 4 + p.twinkleOffset);
+
+        ctx.save();
+        if (phase === 'heart') {
+          ctx.fillStyle = `rgba(255, ${70 + (idx % 60)}, ${110 + (idx % 50)}, ${twinkle})`;
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = '#ff3366';
+          ctx.font = `${Math.max(9, p.size * 5.5)}px monospace`;
+          ctx.fillText(p.symbol, sx, sy);
+        } else {
+          if (p.isStar) {
+            ctx.fillStyle = `rgba(255, 240, 150, ${twinkle})`;
+            ctx.shadowBlur = 14;
+            ctx.shadowColor = '#ffd166';
+          } else if (p.isTrunk) {
+            ctx.fillStyle = 'rgba(139, 90, 43, 0.9)';
+            ctx.shadowBlur = 0;
+          } else if (p.isLight) {
+            ctx.fillStyle = p.lightColor;
+            ctx.shadowBlur = 14 * twinkle;
+            ctx.shadowColor = p.lightColor;
+          } else {
+            ctx.fillStyle = `rgba(60, ${185 + (idx % 60)}, 115, ${0.7 + twinkle * 0.3})`;
+            ctx.shadowBlur = 6;
+            ctx.shadowColor = '#2ecc71';
+          }
+
+          if (p.isLight || p.isStar) {
+            ctx.beginPath();
+            ctx.arc(sx, sy, p.size * perspective * (0.9 + twinkle * 0.3), 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.font = `${Math.max(8, p.size * 4.8 * perspective)}px monospace`;
+            ctx.fillText(p.symbol, sx, sy);
+          }
+        }
+        ctx.restore();
+      });
+
+      if (phase !== 'heart') {
+        const treeH = Math.min(H * 0.72, 340);
+        drawStar(cx, cy - treeH / 2 - 14, Math.sin(elapsed * 5));
+      }
+
+      animId = requestAnimationFrame(animate);
+    }
+
+    function restartAnimation() {
+      cancelAnimationFrame(animId);
+      phase = 'heart';
+      startTime = 0;
+      angle = 0;
+      finalText.classList.remove('show');
+      initShapes();
+      startTyping();
+      animId = requestAnimationFrame(animate);
+    }
+
+    resize();
+    initShapes();
+    startTyping();
+    animId = requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
